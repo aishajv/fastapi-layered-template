@@ -26,6 +26,8 @@ make setup
 
 Use `make install` when you only need to install dependencies.
 
+If you use Claude Code, `.claude/settings.json` runs the same checks on uncommitted files whenever Claude finishes, and sends it back once to fix what fails.
+
 To generate another project from the template:
 
 ```bash

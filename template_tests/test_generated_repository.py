@@ -11,6 +11,10 @@ TEMPLATE_ROOT = Path(__file__).resolve().parents[1]
 EXPECTED_PATHS = {
     path
     for path in """
+.claude
+.claude/hooks
+.claude/hooks/check-changes.sh
+.claude/settings.json
 .copier-answers.yml
 .dockerignore
 .gitignore
@@ -293,6 +297,19 @@ class TestGeneratedRepository(unittest.TestCase):
             )
             self.assertNotEqual(push_result.returncode, 0)
             self.assertIn("src/hook_probe.py", push_result.stdout)
+
+            self.run_command(["git", "reset", "--soft", "HEAD~1"])
+            stop_result = subprocess.run(
+                [str(self.project_directory / ".claude/hooks/check-changes.sh")],
+                cwd=self.project_directory,
+                env={**os.environ, "CLAUDE_PROJECT_DIR": str(self.project_directory)},
+                input="{}",
+                text=True,
+                capture_output=True,
+                timeout=300,
+            )
+            self.assertEqual(stop_result.returncode, 2)
+            self.assertIn("src/hook_probe.py", stop_result.stderr)
         finally:
             probe_path.unlink(missing_ok=True)
 

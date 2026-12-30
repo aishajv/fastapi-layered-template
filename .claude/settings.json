@@ -1,0 +1,29 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/check-changes.sh",
+            "timeout": 120,
+            "statusMessage": "Checking the changed files"
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "matcher": "general-purpose",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/check-changes.sh",
+            "timeout": 120,
+            "statusMessage": "Checking the changed files"
+          }
+        ]
+      }
+    ]
+  }
+}
